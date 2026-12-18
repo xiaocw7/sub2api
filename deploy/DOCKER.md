@@ -174,7 +174,7 @@ environment:
   UPDATE_ORCHESTRATOR: /usr/local/bin/xiaociwei-update
   XIAOCIWEI_UPDATE_MODE: runtime
    XIAOCIWEI_UPDATE_RUNTIME_PATH: /app/runtime/xiaociwei
-   XIAOCIWEI_UPDATE_REPOSITORY: your-account/xiaociwei
+   XIAOCIWEI_UPDATE_REPOSITORY: xiaocw7/sub2api
    XIAOCIWEI_UPDATE_PROJECT: xiaociwei
    XIAOCIWEI_UPDATE_SERVICES: api,worker
 command: ["/app/runtime/xiaociwei"]
@@ -198,5 +198,5 @@ target versions as arguments.
 
 ## Links
 
-- [GitHub Repository](https://github.com/your-account/xiaociwei)
-- [Documentation](https://github.com/your-account/xiaociwei#readme)
+- [GitHub Repository](https://github.com/xiaocw7/sub2api)
+- [Documentation](https://github.com/xiaocw7/sub2api#readme)

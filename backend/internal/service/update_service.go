@@ -24,6 +24,8 @@ import (
 	infraerrors "xiaociwei/internal/pkg/errors"
 )
 
+const defaultUpdateRepository = "xiaocw7/sub2api"
+
 var (
 	ErrNoUpdateAvailable         = infraerrors.Conflict("ALREADY_UP_TO_DATE", "no update available; current version is latest")
 	ErrRollbackVersionNotAllowed = infraerrors.BadRequest("ROLLBACK_VERSION_NOT_ALLOWED", "version is not in the allowed rollback list")
@@ -541,10 +543,18 @@ func (s *UpdateService) RollbackToVersion(ctx context.Context, version string) e
 	return s.applyReleaseAssets(ctx, assets, false)
 }
 
+// updateRepository uses the project release repository unless explicitly overridden.
+func updateRepository() string {
+	if repository := strings.TrimSpace(os.Getenv("XIAOCIWEI_UPDATE_REPOSITORY")); repository != "" {
+		return repository
+	}
+	return defaultUpdateRepository
+}
+
 // fetchRollbackCandidates fetches recent releases and keeps the newest
 // maxRollbackVersions entries strictly older than the current version.
 func (s *UpdateService) fetchRollbackCandidates(ctx context.Context) ([]*GitHubRelease, error) {
-	releases, err := s.githubClient.FetchRecentReleases(ctx, strings.TrimSpace(os.Getenv("XIAOCIWEI_UPDATE_REPOSITORY")), rollbackFetchPageSize)
+	releases, err := s.githubClient.FetchRecentReleases(ctx, updateRepository(), rollbackFetchPageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -581,7 +591,7 @@ func (s *UpdateService) fetchRollbackCandidates(ctx context.Context) ([]*GitHubR
 }
 
 func (s *UpdateService) fetchLatestRelease(ctx context.Context) (*UpdateInfo, error) {
-	release, err := s.githubClient.FetchLatestRelease(ctx, strings.TrimSpace(os.Getenv("XIAOCIWEI_UPDATE_REPOSITORY")))
+	release, err := s.githubClient.FetchLatestRelease(ctx, updateRepository())
 	if err != nil {
 		return nil, err
 	}

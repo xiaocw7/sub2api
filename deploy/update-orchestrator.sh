@@ -20,7 +20,7 @@ fi
 ENV_FILE="${XIAOCIWEI_UPDATE_ENV_FILE:-}"
 UPDATE_MODE="${XIAOCIWEI_UPDATE_MODE:-image}"
 RUNTIME_PATH="${XIAOCIWEI_UPDATE_RUNTIME_PATH:-}"
-REPOSITORY="${XIAOCIWEI_UPDATE_REPOSITORY:-}"
+REPOSITORY="${XIAOCIWEI_UPDATE_REPOSITORY:-xiaocw7/sub2api}"
 RESTART_COMMAND="${XIAOCIWEI_UPDATE_RESTART_COMMAND:-}"
 HELPER_IMAGE="${XIAOCIWEI_UPDATE_HELPER_IMAGE:-${XIAOCIWEI_IMAGE:-}}"
 HELPER_ACTIVE="${XIAOCIWEI_UPDATE_HELPER_ACTIVE:-}"
@@ -77,7 +77,7 @@ Required environment:
 Optional environment:
   XIAOCIWEI_UPDATE_MODE            image (default) or runtime
   XIAOCIWEI_UPDATE_RUNTIME_PATH    Path visible to this process for runtime mode
-  XIAOCIWEI_UPDATE_REPOSITORY      GitHub repository (set your owner/repository)
+  XIAOCIWEI_UPDATE_REPOSITORY      GitHub repository (default: xiaocw7/sub2api)
   XIAOCIWEI_UPDATE_PROJECT         Compose project name
   XIAOCIWEI_UPDATE_SERVICES        Comma-separated app services, in rollout order
   XIAOCIWEI_UPDATE_HEALTH_URLS     Comma-separated health URLs, one per service

@@ -21,7 +21,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # GitHub raw content base URL
-GITHUB_RAW_URL="${XIAOCIWEI_DEPLOY_BASE_URL:-https://raw.githubusercontent.com/${XIAOCIWEI_UPDATE_REPOSITORY:?set XIAOCIWEI_UPDATE_REPOSITORY to your owner/repository}/main/deploy}"
+GITHUB_RAW_URL="${XIAOCIWEI_DEPLOY_BASE_URL:-https://raw.githubusercontent.com/${XIAOCIWEI_UPDATE_REPOSITORY:-xiaocw7/sub2api}/main/deploy}"
 
 # Print colored message
 print_info() {

@@ -115,10 +115,10 @@ Use the automated preparation script for the easiest setup:
 
 ```bash
 # Download and run the preparation script
-curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/docker-deploy.sh | env XIAOCIWEI_UPDATE_REPOSITORY=your-account/xiaociwei bash
+curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/docker-deploy.sh | env XIAOCIWEI_UPDATE_REPOSITORY=xiaocw7/sub2api bash
 
 # Or download first, then run
-curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/docker-deploy.sh -o docker-deploy.sh
+curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/docker-deploy.sh -o docker-deploy.sh
 chmod +x docker-deploy.sh
 ./docker-deploy.sh
 ```
@@ -151,7 +151,7 @@ If you prefer manual control:
 
 ```bash
 # Clone repository
-git clone https://github.com/your-account/xiaociwei.git
+git clone https://github.com/xiaocw7/sub2api.git
 cd xiaociwei/deploy
 
 # Configure environment
@@ -515,12 +515,12 @@ For production servers using systemd.
 ### One-Line Installation
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/install.sh | sudo env XIAOCIWEI_UPDATE_REPOSITORY=your-account/xiaociwei bash
+curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/install.sh | sudo env XIAOCIWEI_UPDATE_REPOSITORY=xiaocw7/sub2api bash
 ```
 
 ### Manual Installation
 
-1. Download the latest release from [GitHub Releases](https://github.com/your-account/xiaociwei/releases)
+1. Download the latest release from [GitHub Releases](https://github.com/xiaocw7/sub2api/releases)
 2. Extract and copy the binary to `/opt/xiaociwei/`
 3. Copy `xiaociwei.service` to `/etc/systemd/system/`
 4. Run:

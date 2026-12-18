@@ -82,7 +82,7 @@ xiaociwei/
 Prerequisites: Go 1.27+, Node.js 24.15+ (CI uses 24.22), pnpm 9, PostgreSQL, Redis.
 
 ```bash
-git clone https://github.com/your-account/xiaociwei.git
+git clone https://github.com/xiaocw7/sub2api.git
 cd xiaociwei
 pnpm --dir frontend install --frozen-lockfile
 ```
@@ -137,7 +137,7 @@ When a reverse proxy serves a disk-based UI, deploy the complete matching static
 Linux install from a release:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/install.sh | sudo env XIAOCIWEI_UPDATE_REPOSITORY=your-account/xiaociwei bash
+curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/install.sh | sudo env XIAOCIWEI_UPDATE_REPOSITORY=xiaocw7/sub2api bash
 sudo systemctl enable --now xiaociwei
 ```
 
@@ -145,7 +145,7 @@ Docker:
 
 ```bash
 mkdir -p xiaociwei-deploy && cd xiaociwei-deploy
-curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/docker-deploy.sh | env XIAOCIWEI_UPDATE_REPOSITORY=your-account/xiaociwei bash
+curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/docker-deploy.sh | env XIAOCIWEI_UPDATE_REPOSITORY=xiaocw7/sub2api bash
 docker compose up -d
 ```
 

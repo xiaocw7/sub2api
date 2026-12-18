@@ -2,7 +2,7 @@
 #
 # xiaociwei Installation Script
 # xiaociwei 安装脚本
-# Usage: curl -sSL https://raw.githubusercontent.com/your-account/xiaociwei/main/deploy/install.sh | bash
+# Usage: curl -sSL https://raw.githubusercontent.com/xiaocw7/sub2api/main/deploy/install.sh | bash
 #
 
 set -e
@@ -31,7 +31,7 @@ CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 # Configuration
-GITHUB_REPO="${XIAOCIWEI_UPDATE_REPOSITORY:-}"
+GITHUB_REPO="${XIAOCIWEI_UPDATE_REPOSITORY:-xiaocw7/sub2api}"
 INSTALL_DIR="/opt/xiaociwei"
 SERVICE_NAME="xiaociwei"
 SERVICE_USER="xiaociwei"
@@ -775,6 +775,7 @@ Environment=GIN_MODE=release
 Environment=SERVER_HOST=${SERVER_HOST}
 Environment=SERVER_PORT=${SERVER_PORT}
 Environment=DATA_DIR=/opt/xiaociwei/data
+Environment=XIAOCIWEI_UPDATE_REPOSITORY=${GITHUB_REPO}
 
 [Install]
 WantedBy=multi-user.target

@@ -25,7 +25,7 @@ container --version
 ## Quick Start
 
 ```bash
-git clone https://github.com/your-account/xiaociwei.git
+git clone https://github.com/xiaocw7/sub2api.git
 cd xiaociwei/deploy
 
 # Creates .env with random PostgreSQL, JWT, and TOTP secrets.
