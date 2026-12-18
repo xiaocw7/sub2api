@@ -146,7 +146,7 @@ describe('ZeroOutputBillingPolicySection', () => {
     await wrapper.get('[data-testid="relay-keepalive-preset-codex.client.keepalive"]').trigger('click')
     expect(wrapper.vm.keepaliveEvents).toEqual(['response.relay_ready', 'codex.client.keepalive'])
 
-    await wrapper.get('[data-testid="vendor-fingerprint-preset-xiaociwei"]').trigger('click')
+    await wrapper.get('[data-testid="vendor-fingerprint-preset-sub2api"]').trigger('click')
     expect(wrapper.vm.vendorFingerprint).toBe('sub2api')
     expect(wrapper.get('[data-testid="zero-output-vendor-preview-badge"]').text()).toBe('sub2api')
 

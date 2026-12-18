@@ -6,16 +6,16 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	dbent "xiaociwei/ent"
-	"xiaociwei/ent/enttest"
-	"xiaociwei/internal/model"
-	"xiaociwei/internal/pkg/pagination"
-	"xiaociwei/internal/service"
 	"github.com/stretchr/testify/require"
 	_ "modernc.org/sqlite"
 	"strings"
 	"testing"
 	"time"
+	dbent "xiaociwei/ent"
+	"xiaociwei/ent/enttest"
+	"xiaociwei/internal/model"
+	"xiaociwei/internal/pkg/pagination"
+	"xiaociwei/internal/service"
 )
 
 func newEntSlice2SQLiteClient(t *testing.T, ddl string) (*dbent.Client, *sql.DB) {
@@ -144,7 +144,7 @@ func TestSettingRepository_SQL(t *testing.T) {
 	require.NoError(t, repo.Set(ctx, "site_name", "xiaociwei"))
 	val, err := repo.GetValue(ctx, "site_name")
 	require.NoError(t, err)
-	require.Equal(t, "Sub2API", val)
+	require.Equal(t, "xiaociwei", val)
 
 	require.NoError(t, repo.SetMultiple(ctx, map[string]string{
 		"site_name":     "xiaociwei",

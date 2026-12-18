@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gin-gonic/gin"
 	"xiaociwei/internal/pkg/ip"
 	"xiaociwei/internal/server/middleware"
 	"xiaociwei/internal/service"
-	"github.com/gin-gonic/gin"
 )
 
 const (
@@ -83,7 +83,7 @@ func (h *AgentSetupPromptHandler) resolveTenantIdentity(c *gin.Context) (siteNam
 		if tenant, ok := service.SubsiteTenantFromContext(c.Request.Context()); ok && tenant != nil && tenant.IsActive() {
 			domain := sanitizeAgentPromptHost(tenant.Domain)
 			name := sanitizeAgentPromptSiteName(tenant.SiteName)
-			if name == "" || strings.EqualFold(name, "Sub2API") {
+			if name == "" || strings.EqualFold(name, "Sub2API") || strings.EqualFold(name, "xiaociwei") {
 				name = domain
 			}
 			if name == "" {

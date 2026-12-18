@@ -760,7 +760,9 @@ export function consolePreviewPlugin(): Plugin {
         if (!active) return html
         const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
         return {
-          html: html.replace(/<title>[^<]*<\/title>/i, `<title>AI API Gateway · ${PREVIEW_LABEL}</title>`),
+          html: html
+            .replace(/<title>[^<]*<\/title>/i, `<title>AI API Gateway · ${PREVIEW_LABEL}</title>`)
+            .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i, `<meta name="description" content="AI API Gateway · ${PREVIEW_LABEL}" />`),
           // 'head', not 'head-prepend': this script carries Chinese text, and putting it before
           // <meta charset> pushes the charset past the first 1024 bytes, so a zh-CN browser decodes
           // the page as GBK and the string literals break.

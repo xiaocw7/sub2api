@@ -158,10 +158,10 @@ func TestGatewayPathAliasKeySelfServiceAccount(t *testing.T) {
 		canonical,
 		"/v1/v1/sub2api/account",
 		"/v1/v1/v1/sub2api/account",
-		"/v1//xiaociwei/account",
+		"/v1//sub2api/account",
 		"//v1/sub2api/account",
 		"/v1/sub2api/account/",
-		"/v1/v1//xiaociwei/account",
+		"/v1/v1//sub2api/account",
 	} {
 		t.Run(path, func(t *testing.T) {
 			router, seen := newGatewayPathAliasTestRouter()

@@ -4,8 +4,9 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
-const script = new URL('./verify-spa-bundle.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+const script = fileURLToPath(new URL('./verify-spa-bundle.mjs', import.meta.url))
 
 /** Build a throwaway frontend + dist pair and run the verifier on it. */
 function fixture({ html, files = {}, nuxtConfig = false, noEmbed = false }) {
