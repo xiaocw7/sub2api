@@ -144,7 +144,7 @@ func TestUsageHandler_DashboardRanking_MasksPeersAndIsolatesTenant(t *testing.T)
 	require.Len(t, parsed.Data.Users, 2)
 	require.Equal(t, "w***e@s***.com", parsed.Data.Users[0].DisplayLabel)
 	require.False(t, parsed.Data.Users[0].IsSelf)
-	require.Equal(t, "v***r@k***.test", parsed.Data.Users[1].DisplayLabel)
+	require.Equal(t, "v***r@x***.test", parsed.Data.Users[1].DisplayLabel)
 	require.True(t, parsed.Data.Users[1].IsSelf)
 
 	// Subsite tenant with usage_ranking_public_enabled=true scopes strictly to subsite_id=72.

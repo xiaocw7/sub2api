@@ -248,7 +248,7 @@ func TestDatabaseConnectionDSNsUseConfiguredTargetAndLegacyBootstrapDatabase(t *
 	targetDSN := buildPostgresDSN(cfg, cfg.DBName)
 	bootstrapDSN := buildPostgresDSN(cfg, postgresBootstrapDatabase)
 
-	if !strings.Contains(targetDSN, "dbname=xiaociwei") {
+	if !strings.Contains(targetDSN, "dbname="+cfg.DBName) {
 		t.Fatalf("target DSN = %q, want configured database", targetDSN)
 	}
 	if !strings.Contains(bootstrapDSN, "dbname=postgres") {

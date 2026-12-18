@@ -1595,7 +1595,9 @@ func TestCacheCreationSplitPricingSafety(t *testing.T) {
 				}
 				stats := calculateTokenStatsCost(statsPricing, tokens)
 				require.NotNil(t, stats)
-				require.InDelta(t, cost, *stats, 1e-12)
+				// MaxInt token counts produce costs around 1e13, where one float64
+				// rounding step already exceeds an absolute tolerance of 1e-12.
+				require.InEpsilon(t, cost, *stats, 1e-15)
 			}
 		}
 	}

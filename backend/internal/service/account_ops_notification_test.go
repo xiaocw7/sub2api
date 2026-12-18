@@ -191,7 +191,7 @@ func TestAccountOpsRobotSigningAndBusinessCodes(t *testing.T) {
 			svc.robotClient = &http.Client{Transport: opsRoundTripFunc(func(r *http.Request) (*http.Response, error) {
 				var p map[string]any
 				require.NoError(t, json.NewDecoder(r.Body).Decode(&p))
-				require.Contains(t, fmt.Sprint(p), "Sub2API")
+				require.Contains(t, fmt.Sprint(p), "xiaociwei")
 				if provider == "dingtalk" {
 					ts := r.URL.Query().Get("timestamp")
 					require.NotEmpty(t, ts)
