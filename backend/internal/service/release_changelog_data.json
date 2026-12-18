@@ -1,0 +1,30 @@
+{
+  "published_at": "2026-12-18",
+  "summary_zh": "完成项目初始化与品牌配置。",
+  "summary_en": "Project initialization and branding configuration completed.",
+  "items": [
+    {
+      "category": "improvement",
+      "title_zh": "项目初始化",
+      "title_en": "Project initialization",
+      "detail_zh": "完成项目名称、页面品牌与部署配置整理。",
+      "detail_en": "Updated the project name, interface branding, and deployment configuration."
+    }
+  ],
+  "releases": [
+    {
+      "published_at": "2026-12-18",
+      "summary_zh": "完成项目初始化与品牌配置。",
+      "summary_en": "Project initialization and branding configuration completed.",
+      "items": [
+        {
+          "category": "improvement",
+          "title_zh": "项目初始化",
+          "title_en": "Project initialization",
+          "detail_zh": "完成项目名称、页面品牌与部署配置整理。",
+          "detail_en": "Updated the project name, interface branding, and deployment configuration."
+        }
+      ]
+    }
+  ]
+}

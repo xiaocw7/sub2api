@@ -1,0 +1,94 @@
+package main
+
+import (
+	"database/sql"
+
+	"xiaociwei/ent"
+	"xiaociwei/internal/config"
+	"xiaociwei/internal/cryptopay"
+	"xiaociwei/internal/cryptopayhost"
+	"xiaociwei/internal/handler"
+	"xiaociwei/internal/notify"
+	"xiaociwei/internal/notify/webhook"
+	"xiaociwei/internal/repository"
+	"xiaociwei/internal/server/middleware"
+	"xiaociwei/internal/service"
+	subemail "xiaociwei/internal/service/email"
+	"github.com/redis/go-redis/v9"
+)
+
+type notificationRuntime struct {
+	Bark     *notify.UserBarkService
+	Webhooks *notify.UserWebhookService
+	Push     *notify.PushAdapter
+}
+
+// provideNotificationRuntime preserves the gateway notifications in both payment roles.
+func provideNotificationRuntime(db *sql.DB, encryptor service.SecretEncryptor, rdb *redis.Client, settings *service.SettingService, subsiteService *service.SubsiteService, balance *service.BalanceNotifyService, cnBalance *service.CNProviderBalanceCheckService, groupWatch *service.GroupWatchService, userService *service.UserService, upstreamBillingProbe *service.UpstreamBillingProbeService) notificationRuntime {
+	adapted := notify.AdaptEncryptor(encryptor)
+	bark := notify.NewUserBarkService(db, adapted)
+	webhooks := notify.NewUserWebhookService(db, adapted)
+	if settings != nil {
+		bark.SetUserPushEnabledChecker(settings.IsBarkNotifyEnabled)
+		webhooks.SetChannelEnabledChecker(webhook.ProviderFeishu, settings.IsFeishuNotifyEnabled)
+		webhooks.SetChannelEnabledChecker(webhook.ProviderWeCom, settings.IsWeComNotifyEnabled)
+	}
+	webhooks.SetBrandResolver(notify.NewDynamicBrandResolver(settings, subsiteService))
+	push := notify.NewPushAdapter(bark)
+	push.SetWebhookService(webhooks)
+	cooldownCache := repository.NewBalanceNotifyCooldownCache(rdb)
+	balance.SetPushNotifier(push)
+	balance.SetCooldownCache(cooldownCache)
+	if userService != nil {
+		userService.SetBalanceNotifyNoEmailCacheInvalidator(balance)
+	}
+	cnBalance.SetPushNotifier(push)
+	groupWatch.SetPushNotifier(push)
+	if upstreamBillingProbe != nil {
+		upstreamBillingProbe.SetPushNotifier(push)
+		upstreamBillingProbe.SetCooldownCache(cooldownCache)
+	}
+	middleware.SetBalanceExhaustedNotifier(balance.NotifyInsufficientBalance)
+	return notificationRuntime{
+		Bark:     bark,
+		Webhooks: webhooks,
+		Push:     push,
+	}
+}
+
+type localCryptoRuntime struct {
+	CryptoService        *cryptopay.Service
+	CryptoHandler        *handler.CryptoHandler
+	CryptoDepositHandler *handler.CryptoDepositHandler
+}
+
+func provideLocalCryptoRuntime(cfg *config.Config, db *sql.DB, client *ent.Client, settings *service.SettingService, payments *service.PaymentService, bark *notify.UserBarkService, push *notify.PushAdapter, totp *service.TotpService, email *subemail.EmailService, rdb *redis.Client) localCryptoRuntime {
+	// The normal constructor checks shared wallet state synchronously, even
+	// when this process delegates chain scanning. Skip construction entirely.
+	if cfg.Server.DelegatePayments {
+		return localCryptoRuntime{}
+	}
+	rt := cryptopayhost.BuildRuntime(cryptopayhost.RuntimeDeps{
+		Config:   cfg,
+		DB:       db,
+		Client:   client,
+		Settings: settings,
+		Payments: payments,
+		Bark:     bark,
+		Push:     push,
+		Email:    email,
+		Redis:    rdb,
+	})
+	return localCryptoRuntime{
+		CryptoService:        rt.Service,
+		CryptoHandler:        handler.NewCryptoHandler(rt.Addresses, settings, rt.Service, totp, cfg),
+		CryptoDepositHandler: handler.NewCryptoDepositHandler(rt.Service),
+	}
+}
+
+func provideLocalPaymentOrderExpiry(cfg *config.Config, payments *service.PaymentService, lockCache service.LeaderLockCache, db *sql.DB) *service.PaymentOrderExpiryService {
+	if cfg.Server.DelegatePayments {
+		return nil
+	}
+	return service.ProvidePaymentOrderExpiryService(payments, lockCache, db)
+}

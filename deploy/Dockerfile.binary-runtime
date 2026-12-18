@@ -1,0 +1,23 @@
+# Minimal runtime image for a prebuilt Linux/amd64 xiaociwei binary.
+# The binary is built outside Docker so release verification can compare its
+# ELF signature and SHA-256 before it is shipped to a production host.
+FROM alpine:3.24
+
+RUN apk add --no-cache ca-certificates tzdata curl su-exec \
+    && addgroup -g 1000 xiaociwei \
+    && adduser -u 1000 -G xiaociwei -s /bin/sh -D xiaociwei
+
+WORKDIR /app
+COPY xiaociwei /app/xiaociwei
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+
+RUN chmod 0755 /app/xiaociwei /app/docker-entrypoint.sh \
+    && mkdir -p /app/data \
+    && chown -R xiaociwei:xiaociwei /app
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD curl -fsS --max-time 5 http://127.0.0.1:${SERVER_PORT:-8080}/health >/dev/null
+
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
+CMD ["/app/xiaociwei"]

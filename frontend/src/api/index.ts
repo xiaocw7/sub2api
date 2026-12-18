@@ -1,0 +1,30 @@
+/**
+ * API Client for xiaociwei Backend
+ * Central export point for all API modules
+ */
+
+// Re-export the HTTP client
+export { apiClient } from './client'
+
+// Auth API
+export { authAPI, isTotp2FARequired, type LoginResponse } from './auth'
+
+// User APIs
+export { keysAPI } from './keys'
+export { usageAPI } from './usage'
+export { userAPI } from './user'
+export { redeemAPI, type RedeemHistoryItem } from './redeem'
+export { keyRotationGateAPI, isKeyRotationRequiredError, type KeyRotationGateStatus } from './keyRotationGate'
+export { paymentAPI } from './payment'
+export { userGroupsAPI } from './groups'
+export { userChannelsAPI } from './channels'
+export { endpointsAPI } from './endpoints'
+export * as batchImageAPI from './batchImage'
+export { totpAPI } from './totp'
+export { passkeyAPI, type PasskeyCredentialSummary } from './passkey'
+export { default as announcementsAPI } from './announcements'
+export { groupWatchAPI } from './groupWatch'
+export { teamsAPI } from './teams'
+
+// Default export
+export { default } from './client'

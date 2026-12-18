@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "description": "Audited synthetic credential fixtures. Exceptions require both exact path and SHA-256 of the complete file bytes; any file change requires review.",
+  "fixtures": [
+    {
+      "path": "backend/internal/handler/openai_ws_first_refusal_test.go",
+      "sha256": "c2f41a21a806c218982ffdcb7c7ca02b7c6bb994f7e264e3fdd7cbf2bad39b8f",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/payment/provider/wxpay_test.go",
+      "sha256": "1c4c9fe8dae6161f9ef4f47aac295721b3ee749224591d91dc36cc6efed1cc6a",
+      "reason": "Audited incomplete PEM text for formatter assertions; no usable private key."
+    },
+    {
+      "path": "backend/internal/repository/api_key_repo_integration_test.go",
+      "sha256": "68165a18d4e96ad3e95f9d9f096cc403e650fb0ac6f6433e650399d26ad74dd5",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/api_key_repo_last_used_unit_test.go",
+      "sha256": "5bebd13f5e2685cc9991154e3c4849706e665cb22dec7c7bc4510faaa1c2c413",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/api_key_repo_lost_update_integration_test.go",
+      "sha256": "706e0c131b2321fbeb6f90cefad5b3f89ec9189061e298b855d731737f39ae86",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/api_key_repo_messages_dispatch_unit_test.go",
+      "sha256": "1c486e8db91c0608dfa5e3a999e97884ca8198fd70deccdae408556b82e37152",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/api_key_repo_model_allowlist_projection_integration_test.go",
+      "sha256": "ec196515d07e6d01ad4134d1b414052ea85ba1c9ec9caa91b7444e45ec03ba1a",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/auth_cache_invalidation_outbox_repo_test.go",
+      "sha256": "20a639dbb614249bf93b15d4b31a77553e788343106e800cb9e9c7e9573c5f18",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/usage_billing_repo_integration_test.go",
+      "sha256": "19337a7c3a5df9648e9abaf8d08b4611a8ccd14c2a18fe0f7b26ad775015564f",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/repository/usage_log_repo_integration_test.go",
+      "sha256": "71c5ad56b29296036c39444c143d1bedf7fe77ff79af8d3748c1492d1f89b703",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/server/middleware/jwt_auth_test.go",
+      "sha256": "dfdff3fbedc2f477cbcc6ab8beea5003c1eca98fe79a5bdbee561aa0806271e4",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/api_key_auth_cache_codex_manifest_test.go",
+      "sha256": "fba7fa4c628fdc7c545b631d2c46709fe2f7b63e36f7bb3a538c037e2cbde3dc",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/api_key_service_create_limit_test.go",
+      "sha256": "0c71bd701d5f31db17c3f075091c7df786c68dfb7751b9673db56de7a86bba15",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/audit_log_test.go",
+      "sha256": "bd942e34a6abb56d31f36e6c153f62489feaa7643ea44c3f37bc4940a187647e",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/batch_image_provider_vertex_test.go",
+      "sha256": "fdf84c8cb55825bee1c554b3669d26626025543c29b52b9caeeaaba036f92103",
+      "reason": "Audited incomplete PEM text for service-account error-redaction assertions."
+    },
+    {
+      "path": "backend/internal/service/client_error_privacy_test.go",
+      "sha256": "46f2b1640720cbd5a367ed0e1617f91ddba065350550694511fc2af566d05fc3",
+      "reason": "Audited synthetic privacy regression fixtures; fake Bearer strings and incomplete PEM markers contain no usable credentials."
+    },
+    {
+      "path": "backend/internal/service/content_moderation_test.go",
+      "sha256": "1cf091e1a54c9ac6460aafb3fc04f749156153605409a83dff0ea1a7f227a88f",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/custom_usage_test.go",
+      "sha256": "91677d19d1485a43c812f259cc0a41537e683dea3aa3cddc1660aecfede371ad",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/group_quality_chanshui_summary_test.go",
+      "sha256": "76ec1aee43edde816101f72182be7848cd6c76224fd22f1c4ae86f1746e7d9a4",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/openai_agent_identity_compat_test.go",
+      "sha256": "3fba7b490e0f537e57a5591e6d62e51abd692735d2c4002410e896be32674764",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/openai_oauth_passthrough_test.go",
+      "sha256": "8368d07ce39e8292ecb5a55995d6ba7c1727cf87b42ba88db2a7b4c92c16fe42",
+      "reason": "Audited synthetic credentials used only in isolated database, HTTP, or redaction tests."
+    },
+    {
+      "path": "backend/internal/service/vertex_service_account_test.go",
+      "sha256": "d1d02f5d0cf490e08f8495438cd03b1b683a02c3337f573b35f7eabaf6e403cc",
+      "reason": "Audited incomplete PEM text for service-account validation assertions."
+    },
+    {
+      "path": "backend/internal/util/clientprivacy/redact_test.go",
+      "sha256": "c186f32a29d19fccad2ca4641f6d5805e5a502b5c8809ba5c17cba8d56584bf1",
+      "reason": "Audited synthetic privacy regression fixtures; fake Bearer strings and incomplete PEM markers contain no usable credentials."
+    }
+  ]
+}

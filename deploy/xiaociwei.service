@@ -1,0 +1,35 @@
+[Unit]
+Description=xiaociwei - AI API Gateway Platform
+Documentation=https://github.com/your-account/xiaociwei
+After=network.target postgresql.service redis.service
+Wants=postgresql.service redis.service
+
+[Service]
+Type=simple
+User=xiaociwei
+Group=xiaociwei
+WorkingDirectory=/opt/xiaociwei
+ExecStart=/opt/xiaociwei/xiaociwei
+EnvironmentFile=-/etc/xiaociwei/xiaociwei.env
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=xiaociwei
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/xiaociwei
+
+# Environment - Server configuration
+# Modify these values to change listen address and port
+Environment=GIN_MODE=release
+Environment=SERVER_HOST=0.0.0.0
+Environment=SERVER_PORT=8080
+Environment=DATA_DIR=/opt/xiaociwei/data
+
+[Install]
+WantedBy=multi-user.target
