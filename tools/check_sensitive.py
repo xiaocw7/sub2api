@@ -168,12 +168,12 @@ def _git(args):
 
 
 def staged_files():
-    out = _git(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMRT"])
-    return [f for f in out.splitlines() if f.strip()]
+    out = _git(["git", "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMRT"])
+    return [f for f in out.split("\0") if f]
 
 
 def tracked_files():
-    return [f for f in _git(["git", "ls-files"]).splitlines() if f.strip()]
+    return [f for f in _git(["git", "ls-files", "-z"]).split("\0") if f]
 
 
 def staged_content(path):

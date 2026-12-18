@@ -340,6 +340,17 @@ class EmptyCommitMetadataTests(unittest.TestCase):
                 self.assertNotIn(str(self.repo), result.stdout + result.stderr)
                 self.assertEqual(result.stderr, "")
 
+    def test_non_ascii_paths_work_with_git_default_quoting(self):
+        self.run_git("config", "core.quotepath", "true")
+        name = "测试说明.md"
+        (self.repo / name).write_text("Safe project documentation.\n", encoding="utf-8")
+        self.run_git("add", name)
+        for arguments in ((), ("--all",)):
+            with self.subTest(arguments=arguments):
+                result = self.run_cli(*arguments)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("OK", result.stdout)
+
     def test_git_io_failure_is_not_treated_as_empty_scan(self):
         environment = self.environment | {"GIT_DIR": str(self.repo / "missing-git-private-path")}
         result = self.run_cli("--identity", environment=environment)
